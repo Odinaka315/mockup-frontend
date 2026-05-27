@@ -20,22 +20,10 @@ const Cart = () => {
   // ... (keep all your existing fetchCart, handleIncrease, etc. functions here) ...
 
   // NEW: Dummy Checkout Function
-  const handleCheckout = async () => {
-    setIsCheckingOut(true);
-    setError("");
-
-    try {
-      // Hit your brand new FastAPI checkout endpoint!
-      await api.post("/orders/checkout");
-
-      // If successful, redirect to the success page
-      navigate("/checkout-success");
-    } catch (err) {
-      setError(
-        err.response?.data?.detail || "Checkout failed. Please try again.",
-      );
-      setIsCheckingOut(false);
-    }
+  const handleCheckout = () => {
+    // We don't need to call the API or set loading states here anymore!
+    // Just send them to the new checkout form.
+    navigate("/checkout");
   };
   // 1. Fetch the user's cart from the database
   const fetchCart = async () => {

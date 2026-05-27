@@ -75,31 +75,36 @@ const Navbar = () => {
           </button>
 
           <Link
-            to="/"
+            to={user?.is_admin ? "/admin" : "/"}
             className="text-2xl font-bold text-gray-900 dark:text-white no-underline"
           >
             StoreFront
           </Link>
         </div>
-
-        <form
-          onSubmit={handleSearch}
-          className="hidden sm:flex relative items-center w-full max-w-sm mx-4"
-        >
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search products..."
-            className="w-full py-2 pl-10 pr-4 rounded-full border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
-          />
-          <button
-            type="submit"
-            className="absolute left-4 text-gray-400 hover:text-blue-500 transition-colors"
+        {user?.is_admin ? (
+          <p className="text-2xl font-bold text-gray-900 dark:text-white no-underline">
+            Admin privileges
+          </p>
+        ) : (
+          <form
+            onSubmit={handleSearch}
+            className="hidden sm:flex relative items-center w-full max-w-sm mx-4"
           >
-            <FontAwesomeIcon icon={faSearch} />
-          </button>
-        </form>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search products..."
+              className="w-full py-2 pl-10 pr-4 rounded-full border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
+            />
+            <button
+              type="submit"
+              className="absolute left-4 text-gray-400 hover:text-blue-500 transition-colors"
+            >
+              <FontAwesomeIcon icon={faSearch} />
+            </button>
+          </form>
+        )}
 
         <div className="flex gap-4 md:gap-6 items-center">
           {/* THEME TOGGLE: Hidden on mobile (md:block) */}
@@ -137,7 +142,7 @@ const Navbar = () => {
           ) : (
             <Link
               to="/login"
-              className="relative group text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors"
+              className="relative group text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors "
             >
               <FontAwesomeIcon icon={faUser} size="lg" />
             </Link>
@@ -146,7 +151,7 @@ const Navbar = () => {
           {/* Cart */}
           <Link
             to="/cart"
-            className="relative group text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors"
+            className={`relative group text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors ${user?.is_admin ? "hidden" : "block"}`}
           >
             <FontAwesomeIcon icon={faShoppingCart} size="lg" />
             {cartItemCount > 0 && (

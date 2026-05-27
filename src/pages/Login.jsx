@@ -1,47 +1,57 @@
 import { useState, useContext } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import api from "../services/api";
+// 1. Import your AuthContext
 import { AuthContext } from "../context/AuthContext";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const { login } = useContext(AuthContext);
   const navigate = useNavigate();
+
+  // 2. Extract the login function from context
+  const { login } = useContext(AuthContext);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
     setLoading(true);
+    setError("");
 
     try {
-      // FastAPI's OAuth2 expects form-urlencoded data, NOT JSON!
       const formData = new URLSearchParams();
-      formData.append("username", email); // OAuth2 expects 'username', even if it's an email
+      formData.append("username", email);
       formData.append("password", password);
 
-      const response = await api.post("/auth/login", formData, {
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      const response = await api.post("/auth/login", formData);
+      const token = response.data.access_token;
+
+      // Fetch the user's profile to check their role
+      const userResponse = await api.get("/users/me", {
+        headers: { Authorization: `Bearer ${token}` },
       });
+      const userData = userResponse.data;
 
-      // Pass the token to our Context
-      login(response.data.access_token);
+      // 3. Use Context to update global state immediately!
+      // (No more localStorage.setItem or window.location.reload() here)
+      login(token, userData);
 
-      // Redirect to the home page!
-      navigate("/");
+      // 4. Smart Redirect
+      if (userData.is_admin) {
+        navigate("/admin");
+      } else {
+        navigate("/");
+      }
     } catch (err) {
       setError(
-        err.response?.data?.detail ||
-          "Failed to login. Please check your credentials.",
+        err.response?.data?.detail || "Invalid credentials. Please try again.",
       );
     } finally {
       setLoading(false);
     }
   };
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 transition-colors duration-300 px-4">
       <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 border border-gray-200 dark:border-gray-700">

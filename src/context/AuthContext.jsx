@@ -41,10 +41,20 @@ export const AuthProvider = ({ children }) => {
   }, [token]);
 
   // 4. Login Function
-  const login = (newToken) => {
+  const login = (newToken, initialUserData = null) => {
     localStorage.setItem("token", newToken);
+
+    // Attach the header right away so immediate requests are authorized
+    api.defaults.headers.common["Authorization"] = `Bearer ${newToken}`;
+
+    // If we already have the user data from the login form, save it to state instantly!
+    if (initialUserData) {
+      setUser(initialUserData);
+    }
+
     setToken(newToken);
-    // The useEffect will automatically trigger and fetch the user data now!
+    // The useEffect will still trigger and double-check the profile,
+    // but the state is already safely primed!
   };
 
   return (

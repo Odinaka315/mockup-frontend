@@ -15,6 +15,13 @@ import Wishlist from "./pages/Wishlist";
 import AdminRoute from "./components/AdminRoute";
 import Footer from "./components/Footer";
 import NotFound from "./pages/NotFound";
+import AdminProducts from "./pages/admin/AdminProducts";
+import AdminProductAdd from "./pages/admin/AdminProductsAdd";
+import AdminProductEdit from "./pages/admin/AdminProductEdit";
+import AdminUsers from "./pages/admin/AdminUsers";
+import AdminOrders from "./pages/admin/AdminOrders";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import Checkout from "./pages/Checkout";
 
 function App() {
   return (
@@ -29,6 +36,7 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/profile/edit-photo" element={<EditPhoto />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route path="/checkout-success" element={<CheckoutSuccess />} />
         <Route path="/orders/:id" element={<OrderDetails />} />
         <Route path="/product/:id" element={<ProductDetails />} />
@@ -38,16 +46,15 @@ function App() {
         {/* --- ADMIN ONLY ROUTES --- */}
         <Route element={<AdminRoute />}>
           {/* Any route placed inside here is strictly protected! */}
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/orders" element={<AdminOrders />} />
+          <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/admin/products/new" element={<AdminProductAdd />} />
           <Route
-            path="/admin"
-            element={
-              <div className="p-8 text-2xl font-bold dark:text-white">
-                Admin Dashboard Coming Soon!
-              </div>
-            }
+            path="/admin/products/edit/:id"
+            element={<AdminProductEdit />}
           />
-          <Route path="/admin/products" element={<div>Manage Products</div>} />
-          <Route path="/admin/users" element={<div>Manage Users</div>} />
+          <Route path="/admin/users" element={<AdminUsers />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
